@@ -27,10 +27,11 @@ export class OpenAccountDay {
       ]);
     }
 
-    AccountDay.open({
+    const day = AccountDay.open({
       accountNumber: command.accountNumber,
       date: command.date,
       openingBalance: Money.of(command.openingBalanceInCents, command.currency),
     });
+    await accountDayRepository.save(day);
   }
 }

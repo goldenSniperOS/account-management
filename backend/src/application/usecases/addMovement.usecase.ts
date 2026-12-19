@@ -36,5 +36,6 @@ export class AddMovement {
         command.description,
       ),
     );
+    await accountDayRepository.save(day);
   }
 }
