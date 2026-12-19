@@ -31,6 +31,15 @@ export class Money {
     return new Money(this.cents - other.cents, this.currency);
   }
 
+  formatAbsoluteAmount(): string {
+    const digits = Math.abs(this.cents).toString().padStart(3, '0');
+    return `${digits.slice(0, -2)}.${digits.slice(-2)} ${this.currency}`;
+  }
+
+  isPositive(): boolean {
+    return this.cents > 0;
+  }
+
   isZero(): boolean {
     return this.cents === 0;
   }

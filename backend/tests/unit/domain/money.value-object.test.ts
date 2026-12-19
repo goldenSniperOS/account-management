@@ -28,6 +28,20 @@ describe('Money', () => {
     );
   });
 
+  it('formats the absolute amount with two decimals and its original currency', () => {
+    const difference = Money.of(-5, 'PEN');
+
+    expect(difference.formatAbsoluteAmount()).toBe('0.05 PEN');
+    expect(difference.cents).toBe(-5);
+    expect(Money.of(1_000, 'USD').formatAbsoluteAmount()).toBe('10.00 USD');
+  });
+
+  it('is positive only above zero', () => {
+    expect(Money.of(-1, 'PEN').isPositive()).toBe(false);
+    expect(Money.zero('PEN').isPositive()).toBe(false);
+    expect(Money.of(1, 'PEN').isPositive()).toBe(true);
+  });
+
   it('knows when it is zero', () => {
     expect(Money.zero('PEN').isZero()).toBe(true);
     expect(Money.of(1, 'PEN').isZero()).toBe(false);

@@ -1,5 +1,6 @@
 /** Every error code of the business errors of the day of an account, with the headline the user reads, in Spanish. */
 const CATALOG = [
+  ['BALANCE_MISMATCH', 'El saldo informado no cuadra con el saldo calculado.'],
   ['CURRENCY_MISMATCH', 'Los montos están en monedas distintas.'],
   ['DAY_ALREADY_EXISTS', 'El día de la cuenta ya existe.'],
   ['DAY_CLOSED', 'El día ya está cerrado: no admite cambios.'],
